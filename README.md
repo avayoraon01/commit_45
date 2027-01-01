@@ -77,10 +77,11 @@ My DSA learning journey will cover:
 
 ## 📡 Live takeUforward Profile Statistics
 
-Profile: [@avay_oraon](https://takeuforward.org/profile/avay_oraon)
+TUF username: `avay_oraon` · [Live DSA statistics](https://tuf-stats.tashif.codes/avay_oraon/stats) · [Activity heatmap](https://tuf-stats.tashif.codes/avay_oraon/heatmap)
 
-This section is refreshed daily by GitHub Actions using public takeUforward DSA statistics.
+This section is refreshed daily by GitHub Actions using the public TUF Stats API.
 These values describe overall TUF activity, **not verified official Commit45 completion**.
+The Commit45 counters above remain manually verified because the public endpoint does not expose challenge-specific completion data.
 
 <!-- TUF_STATS_START -->
 *Waiting for the first successful sync.*
