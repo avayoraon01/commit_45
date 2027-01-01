@@ -2,9 +2,14 @@ name: Sync takeUforward progress
 
 on:
   schedule:
-    # Daily at 00:15 IST (18:45 UTC previous day)
+    # Daily at 00:15 IST (18:45 UTC)
     - cron: "45 18 * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - README.md
 
 permissions:
   contents: write
