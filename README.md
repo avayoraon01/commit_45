@@ -84,7 +84,17 @@ These values describe overall TUF activity, **not verified official Commit45 com
 The Commit45 counters above remain manually verified because the public endpoint does not expose challenge-specific completion data.
 
 <!-- TUF_STATS_START -->
-*Waiting for the first successful sync.*
+| TUF profile metric | Latest value |
+|---|---:|
+| Overall DSA problems solved | 56 |
+| Total questions in TUF sheet | 1518 |
+| Active days (all-time) | 12 |
+| Total submissions | 68 |
+| Current streak | 3 |
+| Longest streak | 4 |
+| Last active date | 2027-01-01 |
+
+_Last synced: 2027-01-01T17:24:36.450824+00:00 UTC. These are overall takeUforward DSA statistics, not verified Commit45 completion figures._
 <!-- TUF_STATS_END -->
 
 ## 📂 Repository Structure
