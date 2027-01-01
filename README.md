@@ -74,6 +74,18 @@ My DSA learning journey will cover:
 
 *Progress will be updated as I complete each day's problems.*
 
+
+## 📡 Live takeUforward Profile Statistics
+
+Profile: [@avay_oraon](https://takeuforward.org/profile/avay_oraon)
+
+This section is refreshed daily by GitHub Actions using public takeUforward DSA statistics.
+These values describe overall TUF activity, **not verified official Commit45 completion**.
+
+<!-- TUF_STATS_START -->
+*Waiting for the first successful sync.*
+<!-- TUF_STATS_END -->
+
 ## 📂 Repository Structure
 
 ```text
