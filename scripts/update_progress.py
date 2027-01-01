@@ -22,17 +22,22 @@ STATS_FILE = ROOT / "progress" / "tuf-stats.json"
 README_FILE = ROOT / "README.md"
 
 
-def get_json(path: str) -> dict:
+def get_json(endpoint: str) -> dict:
+    # The summary endpoint is /{username}; child endpoints append /stats, etc.
+    url = f"{API_BASE}/{USERNAME}" + (f"/{endpoint}" if endpoint else "")
     response = requests.get(
-        f"{API_BASE}/{USERNAME}/{path}",
+        url,
         headers={"Accept": "application/json", "User-Agent": "commit45-progress-sync"},
         timeout=30,
     )
     response.raise_for_status()
     payload = response.json()
     if payload.get("status") != "success":
-        raise RuntimeError(f"TUF API returned unsuccessful response for {path}: {payload}")
-    return payload.get("data", {})
+        raise RuntimeError(f"TUF API returned an unsuccessful response for {endpoint or 'summary'}: {payload}")
+    data = payload.get("data")
+    if not isinstance(data, dict):
+        raise RuntimeError(f"Unexpected TUF API data for {endpoint or 'summary'}")
+    return data
 
 
 def main() -> None:
@@ -41,16 +46,20 @@ def main() -> None:
     summary = get_json("")
 
     # Fail closed if the API schema changes; never publish fabricated values.
-    required_stats = {"totalSolved"}
-    if not required_stats.issubset(stats):
+    if "totalSolved" not in stats:
         raise RuntimeError(f"Unexpected stats schema: {list(stats.keys())}")
+    if not isinstance(heatmap.get("dailyContributions", []), list):
+        raise RuntimeError("Unexpected heatmap schema: dailyContributions is not a list")
 
     snapshot = {
         "platform": "takeUforward",
         "username": USERNAME,
         "fetched_at": datetime.now(timezone.utc).isoformat(),
         "total_solved": stats.get("totalSolved"),
+        "total_questions": stats.get("totalQuestions"),
+        "by_difficulty": stats.get("byDifficulty", {}),
         "total_active_days": summary.get("totalActiveDays", heatmap.get("totalActiveDays")),
+        "total_submissions": heatmap.get("totalSubmissions"),
         "current_streak": heatmap.get("currentStreak"),
         "longest_streak": heatmap.get("longestStreak"),
         "last_active_date": heatmap.get("lastActiveDate"),
@@ -71,14 +80,16 @@ def main() -> None:
 | TUF profile metric | Latest value |
 |---|---:|
 | Overall DSA problems solved | {snapshot['total_solved']} |
+| Total questions in TUF sheet | {snapshot['total_questions'] if snapshot['total_questions'] is not None else 'Unavailable'} |
 | Active days (all-time) | {snapshot['total_active_days'] if snapshot['total_active_days'] is not None else 'Unavailable'} |
+| Total submissions | {snapshot['total_submissions'] if snapshot['total_submissions'] is not None else 'Unavailable'} |
 | Current streak | {snapshot['current_streak'] if snapshot['current_streak'] is not None else 'Unavailable'} |
 | Longest streak | {snapshot['longest_streak'] if snapshot['longest_streak'] is not None else 'Unavailable'} |
 | Last active date | {snapshot['last_active_date'] or 'Unavailable'} |
 
 _Last synced: {snapshot['fetched_at']} UTC. These are overall takeUforward DSA statistics, not verified Commit45 completion figures._
 {end}"""
-    readme = re.sub(re.escape(start) + r".*?" + re.escape(end), block, readme, flags=re.S)
+    readme = re.sub(re.escape(start) + r".*?" + re.escape(end), lambda _: block, readme, flags=re.S)
     README_FILE.write_text(readme, encoding="utf-8")
 
 
