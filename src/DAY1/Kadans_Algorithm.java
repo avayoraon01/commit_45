@@ -1,3 +1,5 @@
+package DAY1;
+
 public class Kadans_Algorithm {
     public static class kadansalgorithm {
         public int MaxSubArray(int[] nums) {

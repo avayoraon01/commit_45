@@ -1,3 +1,5 @@
+package DAY1;
+
 public class Majorityelement {
     static class Solution {
         public int majorityElement(int[] nums) {

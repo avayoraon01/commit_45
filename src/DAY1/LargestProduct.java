@@ -1,3 +1,5 @@
+package DAY1;
+
 public class LargestProduct {
     public int largestProduct(int [] nums){
         int max = Integer.MIN_VALUE;
