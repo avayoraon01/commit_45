@@ -1,0 +1,80 @@
+{
+  "platform": "takeUforward",
+  "username": "avay_oraon",
+  "fetched_at": "2027-01-02T00:09:17.693856+00:00",
+  "total_solved": 56,
+  "total_questions": 1518,
+  "by_difficulty": {
+    "easy": 0,
+    "medium": 0,
+    "hard": 0
+  },
+  "total_active_days": 12,
+  "total_submissions": 68,
+  "current_streak": 3,
+  "longest_streak": 4,
+  "last_active_date": "2027-01-01",
+  "daily_contributions": [
+    {
+      "date": "2026-10-30",
+      "count": 4,
+      "level": 1
+    },
+    {
+      "date": "2026-11-04",
+      "count": 6,
+      "level": 2
+    },
+    {
+      "date": "2026-11-06",
+      "count": 1,
+      "level": 1
+    },
+    {
+      "date": "2026-11-13",
+      "count": 18,
+      "level": 4
+    },
+    {
+      "date": "2026-11-14",
+      "count": 6,
+      "level": 2
+    },
+    {
+      "date": "2026-11-15",
+      "count": 1,
+      "level": 1
+    },
+    {
+      "date": "2026-11-16",
+      "count": 7,
+      "level": 2
+    },
+    {
+      "date": "2026-12-27",
+      "count": 17,
+      "level": 4
+    },
+    {
+      "date": "2026-12-28",
+      "count": 1,
+      "level": 1
+    },
+    {
+      "date": "2026-12-30",
+      "count": 1,
+      "level": 1
+    },
+    {
+      "date": "2026-12-31",
+      "count": 2,
+      "level": 1
+    },
+    {
+      "date": "2027-01-01",
+      "count": 4,
+      "level": 1
+    }
+  ],
+  "note": "General TUF DSA activity; not an official Commit45 completion count."
+}
