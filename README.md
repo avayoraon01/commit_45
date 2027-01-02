@@ -67,35 +67,14 @@ My DSA learning journey will cover:
 
 | Metric | Target | Progress |
 |---|---:|---:|
-| Total Days | 45 | 1/45 |
-| Total Problems | 180 | 4/180 |
+| Total Days | 45 | 2/45 |
+| Total Problems | 180 | 8/180 |
 | Daily Problems | 4 | 4/4 |
-| Completion | 100% | 2.22% |
+| Completion | 100% | 4.44 |
 
 *Progress will be updated as I complete each day's problems.*
 
 
-## 📡 Live takeUforward Profile Statistics
-
-TUF username: `avay_oraon` · [Live DSA statistics](https://tuf-stats.tashif.codes/avay_oraon/stats) · [Activity heatmap](https://tuf-stats.tashif.codes/avay_oraon/heatmap)
-
-This section is refreshed daily by GitHub Actions using the public TUF Stats API.
-These values describe overall TUF activity, **not verified official Commit45 completion**.
-The Commit45 counters above remain manually verified because the public endpoint does not expose challenge-specific completion data.
-
-<!-- TUF_STATS_START -->
-| TUF profile metric | Latest value |
-|---|---:|
-| Overall DSA problems solved | 56 |
-| Total questions in TUF sheet | 1518 |
-| Active days (all-time) | 12 |
-| Total submissions | 68 |
-| Current streak | 3 |
-| Longest streak | 4 |
-| Last active date | 2027-01-01 |
-
-_Last synced: 2027-01-02T00:09:17.693856+00:00 UTC. These are overall takeUforward DSA statistics, not verified Commit45 completion figures._
-<!-- TUF_STATS_END -->
 
 ## 📂 Repository Structure
 
